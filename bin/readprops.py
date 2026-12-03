@@ -10,8 +10,13 @@ def readProps(prefsLoc):
     config = configparser.RawConfigParser()
     config.read(prefsLoc)
     version = dict(config.items("VERSION"))
+    number = "{}.{}.{}".format(version["major"], version["minor"], version["build"])
+    # Optional release codename: full name on the short string, the brief form on the long one,
+    # which must fit DeviceMetadata.firmware_version (17 chars).
+    codename = version.get("codename", "")
+    codenameTag = "-" + version["codename_short"] if version.get("codename_short") else ""
     verObj = dict(
-        short="{}.{}.{}".format(version["major"], version["minor"], version["build"]),
+        short=number + ("-" + codename if codename else ""),
         long="unset",
         deb="unset",
     )
@@ -31,13 +36,13 @@ def readProps(prefsLoc):
         # if isDirty:
         #     # short for 'dirty', we want to keep our verstrings source for protobuf reasons
         #     suffix = sha + "-d"
-        verObj["long"] = "{}.{}".format(verObj["short"], suffix)
-        verObj["deb"] = "{}.{}~{}{}".format(verObj["short"], run_number, build_location, sha)
+        verObj["long"] = "{}.{}{}".format(number, suffix, codenameTag)
+        verObj["deb"] = "{}.{}~{}{}".format(number, run_number, build_location, sha)
     except:
         # print("Unexpected error:", sys.exc_info()[0])
         # traceback.print_exc()
-        verObj["long"] = verObj["short"]
-        verObj["deb"] = "{}.{}~{}".format(verObj["short"], run_number, build_location)
+        verObj["long"] = number + codenameTag
+        verObj["deb"] = "{}.{}~{}".format(number, run_number, build_location)
 
     # print("firmware version " + verStr)
     return verObj
