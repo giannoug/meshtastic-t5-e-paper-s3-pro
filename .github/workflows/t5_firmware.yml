@@ -1,0 +1,114 @@
+name: T5 firmware
+
+# Builds the LilyGo T5 S3 ePaper Pro envs and runs the native suites on every develop push.
+# A v*-melani* tag also gets a draft pre-release with the InkHUD binaries attached.
+on:
+  push:
+    branches: [develop]
+    tags:
+      - v*-melani*
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: t5-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions: read-all
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get release version strings
+        id: version
+        run: |
+          echo "long=$(./bin/buildinfo.py long)" >> "$GITHUB_OUTPUT"
+          echo "short=$(./bin/buildinfo.py short)" >> "$GITHUB_OUTPUT"
+    outputs:
+      long: ${{ steps.version.outputs.long }}
+      short: ${{ steps.version.outputs.short }}
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        pio_env: [t5s3_epaper_inkhud, t5s3-epaper-v1, t5s3-epaper-v2]
+    uses: ./.github/workflows/build_firmware.yml
+    with:
+      version: ${{ needs.version.outputs.long }}
+      pio_env: ${{ matrix.pio_env }}
+      platform: esp32s3
+
+  native-tests:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup native test build
+        uses: ./.github/actions/setup-native-test
+      # BUILD_EPOCH would force a full rebuild between suites.
+      - name: Disable BUILD_EPOCH
+        run: sed -i 's/-DBUILD_EPOCH=$UNIX_TIME/#-DBUILD_EPOCH=$UNIX_TIME/' platformio.ini
+      - name: Run native suites
+        run: |
+          set -o pipefail
+          ./bin/run-tests.sh 2>&1 | tee run-tests.log
+      - name: Report verdict
+        if: always()
+        run: grep '^RESULT:' run-tests.log | tail -1 | tee -a "$GITHUB_STEP_SUMMARY" || true
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [version, build, native-tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      LONG: ${{ needs.version.outputs.long }}
+      SHORT: ${{ needs.version.outputs.short }}
+      ENV: t5s3_epaper_inkhud
+    steps:
+      - name: Tag must match version.properties
+        run: |
+          case "$GITHUB_REF_NAME" in
+            "v$SHORT" | "v$SHORT".[0-9]*) ;;
+            *)
+              echo "::error::Tag $GITHUB_REF_NAME does not match version v$SHORT"
+              exit 1
+              ;;
+          esac
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware-esp32s3-${{ env.ENV }}-${{ needs.version.outputs.long }}
+          path: ./bundle
+
+      - name: Package release files
+        run: |
+          set -euo pipefail
+          mkdir out
+          chmod +x bundle/device-*.sh
+          cp "bundle/firmware-$ENV-$LONG.factory.bin" "bundle/firmware-$ENV-$LONG.bin" out/
+          (cd bundle && zip -9 "../out/firmware-$ENV-$LONG.zip" ./*.bin ./*.mt.json ./device-*)
+          (cd bundle && zip -9 "../out/debug-elf-$ENV-$LONG.zip" ./*.elf)
+          ls -l out
+
+      - name: Create draft pre-release
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          prerelease: true
+          name: Meshtastic T5 ${{ needs.version.outputs.short }}
+          files: out/*
+          body: |
+            InkHUD firmware for the LilyGo T5 S3 ePaper Pro V2 (H752-01), version `${{ needs.version.outputs.long }}`.
+
+            - `firmware-${{ env.ENV }}-${{ needs.version.outputs.long }}.factory.bin`: full image, flash at 0x0.
+            - `firmware-${{ env.ENV }}-${{ needs.version.outputs.long }}.bin`: app-only update.
+            - `firmware-${{ env.ENV }}-${{ needs.version.outputs.long }}.zip`: everything `device-install.sh` / `device-update.sh` need.
+            - `debug-elf-${{ env.ENV }}-${{ needs.version.outputs.long }}.zip`: symbols for decoding crash backtraces.
