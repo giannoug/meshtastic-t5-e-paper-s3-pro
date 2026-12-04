@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>melani</title>
+<meta name="description" content="melani: an unofficial touch interface for the LilyGo T5 S3 ePaper Pro V2, built on Meshtastic firmware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giannoug.github.io/meshtastic-t5-e-paper-s3-pro/">
+<meta property="og:title" content="melani: a touch UI for the T5 S3 ePaper Pro">
+<meta property="og:description" content="An unofficial touch interface for the LilyGo T5 S3 ePaper Pro V2, built on Meshtastic firmware.">
+<meta property="og:image" content="https://giannoug.github.io/meshtastic-t5-e-paper-s3-pro/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The T5 S3 ePaper Pro V2 lying at an angle, showing the melani Home screen, next to the word melani">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/archivo-latin-800-normal.woff2">
+<script>try { var s = localStorage, d = document.documentElement.dataset; if (s.getItem("melani-hero-mode") === "console") d.hero = "console"; if (s.getItem("melani-screens-mode") === "console") d.screens = "console"; } catch (e) {}</script>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="strip">
+  <strong>melani · 2.8.4</strong>
+  <nav aria-label="Sections">
+    <a href="#screens">Screens</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/giannoug/meshtastic-t5-e-paper-s3-pro">Source</a>
+  </nav>
+</header>
+
+<main class="stack">
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="label">Unofficial community firmware</p>
+    <h1 id="title">melani</h1>
+    <p class="hero-lede">A full touch interface for the LilyGo T5 S3 ePaper Pro V2, built on Meshtastic firmware.</p>
+    <div class="actions">
+      <a class="button solid" href="#install">Install melani</a>
+      <a class="button" href="#screens">See every screen</a>
+    </div>
+  </div>
+  <figure class="hero-device">
+    <div class="hero-shot">
+    <picture class="m-carry">
+      <source type="image/webp" srcset="device/hero-carry-1000.webp 1000w, device/hero-carry-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw">
+      <img src="device/hero-carry-1000.png" width="1000" height="833" fetchpriority="high"
+           alt="3D illustration of the T5 S3 ePaper Pro V2 held in portrait, showing the melani Home screen: an unread message, channel and direct message counts, and nodes heard nearby">
+    </picture>
+    <picture class="m-console">
+      <source type="image/webp" srcset="device/hero-console-1000.webp 1000w, device/hero-console-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw">
+      <img src="device/hero-console-1000.png" width="1000" height="833" loading="lazy"
+           alt="3D illustration of the T5 S3 ePaper Pro V2 turned to landscape, showing the melani Home screen in its wide layout with mesh counts and nodes heard">
+    </picture>
+    </div>
+    <div class="mode-switch" data-scope="hero" role="group" aria-label="Device layout">
+      <button type="button" data-set-mode="carry" aria-pressed="true">CARRY · portrait</button>
+      <button type="button" data-set-mode="console" aria-pressed="false">CONSOLE · landscape</button>
+    </div>
+  </figure>
+</section>
+
+<section class="note" aria-label="A note from the maker">
+  <p class="label">Why it exists</p>
+  <p>I built melani to see how far Claude Design and an agentic coding workflow could take a real piece of firmware. Stock InkHUD leaves most of the T5's big e-paper screen empty, which made it a good candidate: there was room to fill, and every screen here is the result.</p>
+</section>
+
+<section id="screens" class="section" aria-labelledby="screens-title">
+  <div class="section-head">
+    <h2 id="screens-title">Screens</h2>
+    <div class="mode-switch" data-scope="screens" role="group" aria-label="Screen layout">
+      <button type="button" data-set-mode="carry" aria-pressed="true">CARRY · portrait</button>
+      <button type="button" data-set-mode="console" aria-pressed="false">CONSOLE · landscape</button>
+    </div>
+  </div>
+  <p class="muted">Every screen comes in two layouts: CARRY for holding it upright, CONSOLE for setting it down sideways. Rendered from the firmware itself by its host test suite. The demo mesh is fictional.</p>
+  <div class="grid">
+    <figure>
+      <img class="m-carry" src="screens/home-carry.png" width="508" height="928" loading="lazy" alt="Home: an unread direct message, Channel 0 and direct message counters, and three nodes heard in the last 10 minutes with distances">
+      <img class="m-console" src="screens/home-console.png" width="928" height="508" loading="lazy" alt="Home, wide layout: latest message, mesh counts by hops, and the nodes heard in the last 10 minutes">
+      <figcaption><b>HOME</b> · unread, channels, who's near</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/nodes-carry.png" width="508" height="928" loading="lazy" alt="Nodes: a list of 16 nodes with names, distance, hops and when each was last heard">
+      <img class="m-console" src="screens/nodes-console.png" width="928" height="508" loading="lazy" alt="Nodes, wide layout: the node list with distance, hops and last heard">
+      <figcaption><b>NODES</b> · distance, hops, last heard</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/nodedetail-carry.png" width="508" height="928" loading="lazy" alt="Node detail for KB7X: last heard, hops away, signal, distance, battery, a relative position plot, and buttons to message it or show it on the map">
+      <img class="m-console" src="screens/nodedetail-console.png" width="928" height="508" loading="lazy" alt="Node detail, wide layout: last heard, hops, distance, battery and relative position">
+      <figcaption><b>NODE DETAIL</b> · signal, battery, where it is</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/messages-carry.png" width="508" height="928" loading="lazy" alt="Messages: channels and direct message threads, each with its last message and an unread count">
+      <img class="m-console" src="screens/messages-console.png" width="928" height="508" loading="lazy" alt="Messages, wide layout: channel and direct threads with unread counts">
+      <figcaption><b>MESSAGES</b> · channels and direct threads</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/convo-ch0-carry.png" width="508" height="928" loading="lazy" alt="A LongFast channel conversation with three messages and a reply button">
+      <img class="m-console" src="screens/convo-ch0-console.png" width="928" height="508" loading="lazy" alt="A LongFast channel conversation, wide layout">
+      <figcaption><b>CHANNEL</b> · a conversation on LongFast</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/convo-dm-carry.png" width="508" height="928" loading="lazy" alt="A direct message thread with KB7X and a reply button">
+      <img class="m-console" src="screens/convo-dm-console.png" width="928" height="508" loading="lazy" alt="A direct message thread with KB7X, wide layout">
+      <figcaption><b>DIRECT</b> · one-to-one messages</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/compose-reply-carry.png" width="508" height="928" loading="lazy" alt="Composing a reply to KB7X with the on-screen QWERTY keyboard">
+      <img class="m-console" src="screens/compose-reply-console.png" width="928" height="508" loading="lazy" alt="Composing a reply with the on-screen keyboard, wide layout">
+      <figcaption><b>COMPOSE</b> · on-screen keyboard</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/compose-picker-carry.png" width="508" height="928" loading="lazy" alt="New message: choose a channel or a recent node to write to">
+      <img class="m-console" src="screens/compose-picker-console.png" width="928" height="508" loading="lazy" alt="New message picker, wide layout">
+      <figcaption><b>NEW MESSAGE</b> · pick a channel or a node</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/map-carry.png" width="508" height="928" loading="lazy" alt="Map: node positions around you with 10 and 20 km range rings, and distance, bearing and position age for the selected node">
+      <img class="m-console" src="screens/map-console.png" width="928" height="508" loading="lazy" alt="Map, wide layout: node positions with range rings beside a panel of distance, bearing, position age and hops">
+      <figcaption><b>MAP</b> · positions, range rings, bearing</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/map-focus-carry.png" width="508" height="928" loading="lazy" alt="Map zoomed in on KB7X, with nearby nodes and its distance and bearing">
+      <img class="m-console" src="screens/map-focus-console.png" width="928" height="508" loading="lazy" alt="Map zoomed in on one node, wide layout">
+      <figcaption><b>MAP</b> · zoomed onto one node</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/apps-carry.png" width="508" height="928" loading="lazy" alt="Apps: Trace Route and RF Status; a Sensors app appears when a sensor is connected">
+      <img class="m-console" src="screens/apps-console.png" width="928" height="508" loading="lazy" alt="Apps, wide layout: Trace Route and RF Status">
+      <figcaption><b>APPS</b> · trace route, RF status</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/apps-trace-carry.png" width="508" height="928" loading="lazy" alt="Trace Route: see the path a packet takes to a node and back">
+      <img class="m-console" src="screens/apps-trace-console.png" width="928" height="508" loading="lazy" alt="Trace Route, wide layout">
+      <figcaption><b>TRACE ROUTE</b> · the path a packet takes</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/apps-trace-pick-carry.png" width="508" height="928" loading="lazy" alt="Trace Route node picker: favourites first, each with its hop count">
+      <img class="m-console" src="screens/apps-trace-pick-console.png" width="928" height="508" loading="lazy" alt="Trace Route node picker, wide layout">
+      <figcaption><b>TRACE ROUTE</b> · choose a node</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/apps-rf-carry.png" width="508" height="928" loading="lazy" alt="RF Status: channel use, your airtime, packets heard and sent, and airtime by hour">
+      <img class="m-console" src="screens/apps-rf-console.png" width="928" height="508" loading="lazy" alt="RF Status, wide layout">
+      <figcaption><b>RF STATUS</b> · channel use, your airtime</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/menu-carry.png" width="508" height="928" loading="lazy" alt="Menu: radio, channels, position, connectivity, display, power, device and about">
+      <img class="m-console" src="screens/menu-console.png" width="928" height="508" loading="lazy" alt="Menu, wide layout">
+      <figcaption><b>MENU</b> · settings on the device</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/menu-RADIO-carry.png" width="508" height="928" loading="lazy" alt="Radio settings: region, modem preset, hop limit and transmit on or off, with live channel use">
+      <img class="m-console" src="screens/menu-RADIO-console.png" width="928" height="508" loading="lazy" alt="Radio settings, wide layout">
+      <figcaption><b>RADIO</b> · region, preset, hop limit</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/menu-region-picker-carry.png" width="508" height="928" loading="lazy" alt="Region picker listing regions with their frequency bands">
+      <img class="m-console" src="screens/menu-region-picker-console.png" width="928" height="508" loading="lazy" alt="Region picker, wide layout">
+      <figcaption><b>REGION</b> · where you are, which bands</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/lock-asleep-carry.png" width="508" height="928" loading="lazy" alt="Asleep: Home stays on the screen with a band saying press the side button to wake">
+      <img class="m-console" src="screens/lock-asleep-console.png" width="928" height="508" loading="lazy" alt="Asleep, wide layout">
+      <figcaption><b>ASLEEP</b> · Home stays readable</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/pairing-card-carry.png" width="508" height="928" loading="lazy" alt="Bluetooth pairing request showing the PIN to type on the phone">
+      <img class="m-console" src="screens/pairing-card-console.png" width="928" height="508" loading="lazy" alt="Bluetooth pairing request, wide layout">
+      <figcaption><b>PAIRING</b> · the Bluetooth PIN on screen</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/battery-low-carry.png" width="508" height="928" loading="lazy" alt="A low battery banner at 9 percent over the Apps screen">
+      <img class="m-console" src="screens/battery-low-console.png" width="928" height="508" loading="lazy" alt="Low battery banner, wide layout">
+      <figcaption><b>LOW BATTERY</b> · a one-time banner</figcaption>
+    </figure>
+    <figure>
+      <img class="m-carry" src="screens/terminal-off-carry.png" width="508" height="928" loading="lazy" alt="Switched off: the e-paper keeps a note to press the power button, when it was turned off, and the battery level at shutdown">
+      <img class="m-console" src="screens/terminal-off-console.png" width="928" height="508" loading="lazy" alt="Switched off, wide layout">
+      <figcaption><b>SWITCHED OFF</b> · what stays on the paper</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install" class="section install" aria-labelledby="install-title">
+  <h2 id="install-title">Install</h2>
+  <p>All files are on the <a href="https://github.com/giannoug/meshtastic-t5-e-paper-s3-pro/releases">Releases</a> page. <code>&lt;ver&gt;</code> below is the version in the file names, e.g. <code>2.8.4.991984e-mel</code>.</p>
+
+  <div id="flasher" class="route">
+    <h3>In the browser</h3>
+    <p>First install or update: the same steps, whether the device runs stock Meshtastic or an earlier melani. Keep your settings, or start fresh. From any other firmware, use the clean install from a computer.</p>
+    <ol>
+      <li>Download <code>firmware-t5s3_epaper_inkhud-&lt;ver&gt;.bin</code> from Releases.</li>
+      <li>Open <a href="https://flasher.meshtastic.org/">flasher.meshtastic.org</a> and pick the <strong>LilyGo T5 E-paper S3 Pro V2</strong>.</li>
+      <li>Upload that <code>.bin</code> as your own firmware file.</li>
+      <li>Flash. Your settings stay.</li>
+    </ol>
+    <p>To start fresh, flash as above, then run <strong>Factory reset</strong> from the Meshtastic app. The flasher offers no <strong>Full Erase</strong> for a single <code>.bin</code>.</p>
+  </div>
+
+  <div class="route">
+    <h3>From a computer</h3>
+    <p>Download <code>firmware-t5s3_epaper_inkhud-&lt;ver&gt;.zip</code> from Releases, unzip it, and open a terminal in that folder. Use your own serial port in place of <code>/dev/ttyACM0</code> or <code>COM3</code>.</p>
+
+    <h4>Update, settings stay</h4>
+    <pre><code>./device-update.sh -p /dev/ttyACM0 -f firmware-t5s3_epaper_inkhud-&lt;ver&gt;.bin</code></pre>
+    <p>On Windows:</p>
+    <pre><code>device-update.bat -p COM3 -f firmware-t5s3_epaper_inkhud-&lt;ver&gt;.bin</code></pre>
+
+    <h4>Clean install, settings erased</h4>
+    <pre><code>./device-install.sh -p /dev/ttyACM0 -f firmware-t5s3_epaper_inkhud-&lt;ver&gt;.factory.bin</code></pre>
+    <p>On Windows:</p>
+    <pre><code>device-install.bat -p COM3 -f firmware-t5s3_epaper_inkhud-&lt;ver&gt;.factory.bin</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>melani is an unofficial community build. It is not affiliated with, endorsed by, or supported by Meshtastic LLC or LilyGo.</p>
+  <p>Meshtastic® is a registered trademark of Meshtastic LLC.</p>
+  <p>Firmware licensed GPL-3.0 · <a href="https://github.com/giannoug/meshtastic-t5-e-paper-s3-pro">Source</a></p>
+  <p class="colophon">Prompted by <a href="https://github.com/giannoug">@giannoug</a> in Greece, debugged in <a href="https://m-powered.gr/">Meshtastic Greece Network</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
