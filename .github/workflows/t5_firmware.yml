@@ -1,10 +1,10 @@
 name: T5 firmware
 
-# Builds the LilyGo T5 S3 ePaper Pro envs and runs the native suites on every develop push.
+# Builds the LilyGo T5 S3 ePaper Pro envs and runs the native suites on every develop or melani/* push.
 # A v*-melani* tag also gets a draft pre-release with the InkHUD binaries attached.
 on:
   push:
-    branches: [develop]
+    branches: [develop, "melani/**"]
     tags:
       - v*-melani*
     paths-ignore: ["**.md"]
