@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://giannoug.github.io/meshtastic-t5-e-paper-s3-pro/"
 REPO_URL = "https://github.com/giannoug/meshtastic-t5-e-paper-s3-pro"
 ALLOWED_LINKS = (REPO_URL, "https://flasher.meshtastic.org", "https://github.com/giannoug", "https://m-powered.gr/")
-RELEASE_VERSION = "2.8.4.991984e-mel"  # long version of the published release the page names as its example
+RELEASE_VERSION = "2.8.3.f07180b-mel"  # long version of the published release the page names as its example
+PRERELEASE = "2.8.4-melani"  # the one GitHub pre-release the page may name as such
 
 GALLERY = ["home", "nodes", "nodedetail", "messages", "convo-ch0", "convo-dm", "compose-reply",
            "compose-picker", "map", "map-focus", "apps", "apps-trace", "apps-trace-pick", "apps-rf",
@@ -45,7 +46,7 @@ REQUIRED_COPY = [
 ]
 
 FORBIDDEN_COPY = [r"x{7}-mel", r"\btiles?\b", r"\bjq\b", r"\besptool\b", r"\bpython\b", r"— giannoug",
-                  r"(?<!un)official build", r"stable release", r"not yet checked"]
+                  r"(?<!un)official build", r"not yet checked"]
 
 
 class Page(HTMLParser):
@@ -375,10 +376,12 @@ def check_no_status_section(page):
 
 
 def check_no_prerelease(page):
-    """A release is out: no page text, meta tag or og.png label calls melani a pre-release."""
+    """A release is out: no page text, meta tag or og.png label calls melani a pre-release, except the
+    one sentence naming PRERELEASE as the GitHub pre-release it is."""
+    named = re.compile(re.escape(PRERELEASE) + r"[^.<]*\bpre-release\b")
     files = [ROOT / "index.html", ROOT / "tools" / "build_assets.py"]
     return [f"{f.relative_to(ROOT)} says pre-release" for f in files
-            if f.exists() and re.search(r"pre[- ]?release", f.read_text(encoding="utf-8"), re.IGNORECASE)]
+            if f.exists() and re.search(r"pre[- ]?release", named.sub("", f.read_text(encoding="utf-8")), re.IGNORECASE)]
 
 
 def check_install_routes(page):
