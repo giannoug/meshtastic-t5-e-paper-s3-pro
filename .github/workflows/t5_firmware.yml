@@ -4,7 +4,7 @@ name: T5 firmware
 # A v*-melani* tag also gets a draft pre-release with the InkHUD binaries attached.
 on:
   push:
-    branches: [develop, "melani/**"]
+    branches: [develop, melani/**]
     tags:
       - v*-melani*
     paths-ignore: ["**.md"]
@@ -98,12 +98,17 @@ jobs:
           (cd bundle && zip -9 "../out/debug-elf-$ENV-$LONG.zip" ./*.elf)
           ls -l out
 
+      # SHORT is <version>-<codename>, e.g. 2.8.3-melani -> "melani 2.8.3 for T5 S3 ePaper Pro V2"
+      - name: Release title
+        id: title
+        run: echo "name=${SHORT#*-} ${SHORT%%-*} for T5 S3 ePaper Pro V2" >> "$GITHUB_OUTPUT"
+
       - name: Create draft pre-release
         uses: softprops/action-gh-release@v3
         with:
           draft: true
           prerelease: true
-          name: Meshtastic T5 ${{ needs.version.outputs.short }}
+          name: ${{ steps.title.outputs.name }}
           files: out/*
           body: |
             InkHUD firmware for the LilyGo T5 S3 ePaper Pro V2 (H752-01), version `${{ needs.version.outputs.long }}`.
